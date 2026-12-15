@@ -1,0 +1,1 @@
+Connect 4 is a turn-based 2-player game played on a 7x6 board. Each player drops a disc into a column, and it falls to the lowest free row. The goal is to align four discs horizontally, vertically, or diagonally. When the board is full and nobody has four in a row, the game is a draw.
