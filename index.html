@@ -112,6 +112,14 @@
 			 cursor: pointer;
 			 background-color: #FFCCDD; color: #FF0000; font-weight: normal;
 	} /* Light Red */
+	@media (max-width: 700px){
+		#maintable, #maintable > tbody, #maintable > tbody > tr, #maintable > tbody > tr > td {
+			display:block; width:auto !important;
+		}
+		#td2 { margin:0 auto !important; }
+		#td1 h3 { margin-top:0.5em !important; }
+		#td1 > div:last-of-type { margin:1em 0 !important; width:auto !important; }
+	}
 	</style>
 	
 	<!-- script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script -->
@@ -160,7 +168,7 @@
 </head>
 <body onload="loadpositions()">
 <section id="sectionspiel" style="display:none;">
-<table style="border:0px solid #000000; border-collapse:collapse; text-align:center; vertical-align:top; margin:0; padding:0;">
+<table id="maintable" style="border:0px solid #000000; border-collapse:collapse; text-align:center; vertical-align:top; margin:0; padding:0;">
 	<tr style="border:0px solid #000000; border-collapse:collapse; text-align:center; vertical-align:top; margin:0; padding:0;">
 	<td id="td1" style="text-align:center; vertical-align:top; margin:2em 0; padding:0;" width="100px">
 	<h3 style="color:#0000FF; margin-top:2em;">Vier gewinnt</h3>
@@ -221,9 +229,10 @@
 	var t, t1, qw2, qh2, qs2, qs, qs4, qs75, qs7, f = [], g, h, i, j, k, m, n;
 	var i1, i2, i3, j1, j2, j3, k1, k2, k3, n1, n2, n3, m1, m2, m3;
 	var seq, a1, a2, a10 = [], a20 = [];
-	qw2  = (window.innerWidth - 400)/15;
-	qh2  = (window.innerHeight - 15)/14;
-	qs2  = Math.floor(Math.min(qw2, qh2));
+	var narrow = window.innerWidth < 700;
+	qw2  = narrow ? (window.innerWidth - 20)/15 : (window.innerWidth - 400)/15;
+	qh2  = narrow ? 1000 : (window.innerHeight - 15)/14;
+	qs2  = Math.max(10, Math.floor(Math.min(qw2, qh2)));
 	qs   = 2*qs2;
 	qs4  = Math.floor((qs2+1)/2);
 	qs75 = 15*qs2;
@@ -231,7 +240,7 @@
 	t    = "qs = " + qs; 
 	console.log(t);
 	
-	document.getElementById("td2").style = 'width:' + (qs75 + 20) + 'px;';
+	document.getElementById("td2").style = 'width:' + (narrow ? qs75 : qs75 + 20) + 'px;';
 	
 	t = '<table style="border:0px solid #0000FF; border-collapse:collapse; text-align:center; margin:0; padding:0;' + 
 		' vertical-align:top; width:' + qs75 + 'px; height:' + qs7 + 'px;">' +
