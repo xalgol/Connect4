@@ -112,14 +112,6 @@
 			 cursor: pointer;
 			 background-color: #FFCCDD; color: #FF0000; font-weight: normal;
 	} /* Light Red */
-	@media (max-width: 700px){
-		#maintable, #maintable > tbody, #maintable > tbody > tr, #maintable > tbody > tr > td {
-			display:block; width:auto !important;
-		}
-		#td2 { margin:0 auto !important; }
-		#td1 h3 { margin-top:0.5em !important; }
-		#td1 > div:last-of-type { margin:1em 0 !important; width:auto !important; }
-	}
 	</style>
 	
 	<!-- script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script -->
@@ -168,7 +160,7 @@
 </head>
 <body onload="loadpositions()">
 <section id="sectionspiel" style="display:none;">
-<table id="maintable" style="border:0px solid #000000; border-collapse:collapse; text-align:center; vertical-align:top; margin:0; padding:0;">
+<table style="border:0px solid #000000; border-collapse:collapse; text-align:center; vertical-align:top; margin:0; padding:0;">
 	<tr style="border:0px solid #000000; border-collapse:collapse; text-align:center; vertical-align:top; margin:0; padding:0;">
 	<td id="td1" style="text-align:center; vertical-align:top; margin:2em 0; padding:0;" width="100px">
 	<h3 style="color:#0000FF; margin-top:2em;">Vier gewinnt</h3>
@@ -186,7 +178,7 @@
 	<input type="submit" value="z&#818;urück" onclick="backstep()" style="color:#FFFFFF background-color:#0000FF;" /><br /><span style="font-size:90%;">oder <span style="background-color:#DDDDDD">&larr;</span>, <span style="background-color:#DDDDDD">Del</span>, <span style="background-color:#DDDDDD">ESC</span></span>
 	</div>
 	<br />
-	<div style="text-align:center; font-size:100%; width:7em; margin:5em 0 0 3em; color:#0000ff;"><a href="https://xalgol.github.io/Games/" title="xalgol.github.io/Games">weitere Spiele</a></div>
+	<div style="text-align:center; font-size:100%; width:7em; margin:5em 0 0 3em; color:#0000ff;"><a href="games" title="Spiele"><strong>weitere Spiele</strong></a></div>
 	</td>
 	<td style="text-align:center; vertical-align:top; margin:0; padding:0; width:60%;">
 		<p id="td2" style="font-size:12pt; margin:0; text-align:center; vertical-align:top; color:#0000FF; width:60%;"></p>
@@ -229,10 +221,9 @@
 	var t, t1, qw2, qh2, qs2, qs, qs4, qs75, qs7, f = [], g, h, i, j, k, m, n;
 	var i1, i2, i3, j1, j2, j3, k1, k2, k3, n1, n2, n3, m1, m2, m3;
 	var seq, a1, a2, a10 = [], a20 = [];
-	var narrow = window.innerWidth < 700;
-	qw2  = narrow ? (window.innerWidth - 20)/15 : (window.innerWidth - 400)/15;
-	qh2  = narrow ? 1000 : (window.innerHeight - 15)/14;
-	qs2  = Math.max(10, Math.floor(Math.min(qw2, qh2)));
+	qw2  = (window.innerWidth - 400)/15;
+	qh2  = (window.innerHeight - 15)/14;
+	qs2  = Math.floor(Math.min(qw2, qh2));
 	qs   = 2*qs2;
 	qs4  = Math.floor((qs2+1)/2);
 	qs75 = 15*qs2;
@@ -240,7 +231,7 @@
 	t    = "qs = " + qs; 
 	console.log(t);
 	
-	document.getElementById("td2").style = 'width:' + (narrow ? qs75 : qs75 + 20) + 'px;';
+	document.getElementById("td2").style = 'width:' + (qs75 + 20) + 'px;';
 	
 	t = '<table style="border:0px solid #0000FF; border-collapse:collapse; text-align:center; margin:0; padding:0;' + 
 		' vertical-align:top; width:' + qs75 + 'px; height:' + qs7 + 'px;">' +
@@ -1664,9 +1655,7 @@ _st_("                        G1 c3 C4 b2");
 _st_("                  C2 c3 A1 c4 E1 g1 G2 c5 C6 g3 D6 e2");
 _st_("                        B1 a1 B2 c4 E1 e2 G1 f1 F2 c5 C6 d6 E3 e4 E5 a2 " +
 										 "A3 a4 E6 g2 G3 f3 F4 f5 A5 a6 G4 g5 G6 a4 A5 a6");
-_st_("                        C4 f1 B1 b2 A1 c5 F2 d6 E1 b3 E2 f3 F4 f5 E3 e4 " +
-                                         "E5 c6 E6 f6 A2 a3 B4 b5 A4 b6"); //
-_st_("                              E1 a1 A2 f2 G1 e2 G2 e3 C5 e4 E5 d6 E6 c6 A3 g3");
+_st_("                        C4 f1 E1 a1 A2 f2 G1 e2 G2 e3 C5 e4 E5 d6 E6 c6 A3 g3");
 _st_("                                    E2 e3 E4 b1 B2 f2");	//
 _st_("                                    F2 d6 E2 f3 F4 f5 F6 c5 C6 a2 A3 g1 " +
                                          "G2 g3 A4 a5 A6 g4"); //
@@ -8570,5 +8559,7 @@ function _inline4(a,b,c,d){
 	//document.getElementById("td2").innerHTML = t_startmap;
 	
 </script>
+ <script data-goatcounter="https://xalgol.goatcounter.com/count"
+         async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
