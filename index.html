@@ -112,6 +112,29 @@
 			 cursor: pointer;
 			 background-color: #FFCCDD; color: #FF0000; font-weight: normal;
 	} /* Light Red */
+	#td1 button { padding-left:17px; padding-right:17px; }
+	/* Spielfeld: Feldgrösse wird von fit() in --qs gesetzt */
+	#td2 table td { padding:0; }
+	#td2 button   { display:block; background:none; touch-action:manipulation; }
+	#td2 img      { display:block; width:var(--qs); height:var(--qs); }
+
+	/* Smartphone (Hochformat): schmale Seitenspalten */
+	@media (max-width: 700px) {
+		body { margin:4px; }
+		#sectionspiel > table { width:100%; table-layout:fixed; }
+		#td1 { width:76px; }
+		#td1 h3 { font-size:14px; margin-top:4px !important; }
+		#td1 p, #td1 input { font-size:12px !important; }
+		#td1 button { font-size:13px; padding:6px 0; margin:0; width:21px; white-space:nowrap; border-width:2px; border-radius:8px; }
+		#td1 #backstep span { display:none; }
+		#td1 #backstep br { display:none; }
+		#td1 > div:last-child { width:auto !important; margin:2em 0 0 0 !important; font-size:12px !important; }
+		#mitte { width:auto !important; }
+		#td2 { width:auto !important; font-size:11px !important; }
+		#rechts { width:96px; }
+		#rechts table { width:96px; font-size:12px; }
+		#td3 { font-size:12px; overflow-wrap:anywhere; }
+	}
 	</style>
 	
 	<!-- script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script -->
@@ -168,11 +191,11 @@
 	<input type="submit" value="S&#818;tart" onmousedown="start()" style="color:#FFFFFF; background-color:#0000FF;" /></p>
 	<p style="text-align:center; margin-bottom:0.5em;">Programm-Level:</p>
 	<button type="button" class="b_1" size="3" value="1" onmousedown="pgmlevel(1)" id="level1">
-	&nbsp; 1 &nbsp;</button>
+	1</button>
 	<button type="button" class="b_2" size="3" value="2" onmousedown="pgmlevel(2)" id="level2">
-	&nbsp; 2 &nbsp;</button>
+	2</button>
 	<button type="button" class="b_3x" size="3" value="3" onmousedown="pgmlevel(3)" id="level3">
-	&nbsp; 3 &nbsp;</button>
+	3</button>
 	<p style="font-size:12pt; text-align:center; vertical-align:top; color:#0000FF;">
 	<div id="backstep">
 	<input type="submit" value="z&#818;urück" onclick="backstep()" style="color:#FFFFFF background-color:#0000FF;" /><br /><span style="font-size:90%;">oder <span style="background-color:#DDDDDD">&larr;</span>, <span style="background-color:#DDDDDD">Del</span>, <span style="background-color:#DDDDDD">ESC</span></span>
@@ -180,10 +203,10 @@
 	<br />
 	<div style="text-align:center; font-size:100%; width:7em; margin:5em 0 0 3em; color:#0000ff;"><a href="games" title="Spiele"><strong>weitere Spiele</strong></a></div>
 	</td>
-	<td style="text-align:center; vertical-align:top; margin:0; padding:0; width:60%;">
+	<td id="mitte" style="text-align:center; vertical-align:top; margin:0; padding:0; width:60%;">
 		<p id="td2" style="font-size:12pt; margin:0; text-align:center; vertical-align:top; color:#0000FF; width:60%;"></p>
 	</td>
-	<td style="text-align:center; vertical-align:top; margin:0; padding:0;" width="150px">
+	<td id="rechts" style="text-align:center; vertical-align:top; margin:0; padding:0;" width="150px">
 		<table style="border:0px solid #000000; border-collapse:collapse; text-align:center; 
 					  vertical-align:top; margin:0; padding:0;" width="150px">
 		<tr style="border:0px solid #000000; border-collapse:collapse; text-align:center; vertical-align:top; margin:20px 0 0 0; padding:0;">
@@ -221,10 +244,15 @@
 	var t, t1, qw2, qh2, qs2, qs, qs4, qs75, qs7, f = [], g, h, i, j, k, m, n;
 	var i1, i2, i3, j1, j2, j3, k1, k2, k3, n1, n2, n3, m1, m2, m3;
 	var seq, a1, a2, a10 = [], a20 = [];
-	qw2  = (window.innerWidth - 400)/15;
-	qh2  = (window.innerHeight - 15)/14;
-	qs2  = Math.floor(Math.min(qw2, qh2));
-	qs   = 2*qs2;
+	/* Feldgroesse aus dem verfuegbaren Platz (PC und Smartphone) */
+	function feldgroesse(){
+		var w = window.innerWidth, h = window.innerHeight;
+		var seiten = (w <= 700) ? 76 + 96 + 16 : 400;	/* Platz links + rechts */
+		var q = Math.min((w - seiten)/7.5, (h - 15)/7);
+		return Math.max(20, Math.floor(q/2)*2);
+	}
+	qs   = feldgroesse();
+	qs2  = qs/2;
 	qs4  = Math.floor((qs2+1)/2);
 	qs75 = 15*qs2;
 	qs7  = 14*qs2;
@@ -248,8 +276,8 @@
 				 ' style="margin:0; padding:0; border:0;"' +
 				 ' height="100%" width="100%"' +
 				 ' value="' + ABC[j] + i + '">' +
-				 '<img id="img' + ABC[j] + i + '" src="images/white.blue.png" alt="board" style="width:' + 
-				 qs + 'px; margin:0; padding:0; border:0;" /></button></td>';
+				 '<img id="img' + ABC[j] + i + '" src="images/white.blue.png" alt="board" style="' + 
+				 'margin:0; padding:0; border:0;" /></button></td>';
 		}
 		t += '</tr>';
 	}	
@@ -263,6 +291,19 @@
 	console.log(t_startmap);
 	
 	document.getElementById("td2").innerHTML = t_startmap;
+
+	/* bei Drehen / Groessenaenderung anpassen, ohne das Spiel neu zu starten */
+	function fit(){
+		qs = feldgroesse();
+		var td2 = document.getElementById("td2");
+		td2.style.setProperty("--qs", qs + "px");
+		td2.style.width = (7.5*qs + (window.innerWidth <= 700 ? 0 : 20)) + "px";
+		var tab = td2.getElementsByTagName("table")[0];
+		tab.style.width  = (7.5*qs) + "px";
+		tab.style.height = (7*qs) + "px";
+	}
+	fit();
+	window.addEventListener("resize", fit);
 	/*-------------------------------------------------*/
 		
 	var c  = [[]]; /*  0: empty, 1: next playable, 10: user, 100: computer,
@@ -425,6 +466,7 @@
 	function start(){
 		var i, j;
 		document.getElementById("td2").innerHTML = t_startmap;
+		fit();
 		document.getElementById("td3").innerHTML = "";
 			/*c[0].fill(1000,0,80);*/
 		for(i=0;i<80;i++) c[0][i] = 1000; 	/* IE compatible */
@@ -1667,8 +1709,7 @@ _st_("                                    D6 f4 F5 c5 A1 f6 B1 e1 A2 a3 A4 c6");
 
 _st_("                                    F4 f5 A1 b1 D6 c5 E1 e2 A2 c6 E1 f6 " +
                                          "G1 a3 A4 a5 A6 g2 B2 b3 B4 b5 G3 b6");
-_st_("                                          C5 a1 D6 f6 C6 e1 E2 a2 A3 a4 " +
-                                         "G1 a5 A6 e3 G2 g3 G4 g5 G6 e4 E5 e6");	//									 
+										 
 _st_("                                          D6 b1 A1 a2 E1 e2 A3 a4 A5 c5 " +
                                          "B2 f6 A6 c6");
 /**/										 
@@ -1696,11 +1737,9 @@ _st_("                        E2 e3 C3 c4 E4 g1 C5 e5 C6 d6 G2 e6 G3 g4 B1 b2 " 
 _st_("                              E4 c3 C4 f1 F2 e5 E6 d6 C5 c6 G1 g2 G3 g4 " +
                                          "A1 a2 A3 a4 A5 a6 G5 g6"); //
 _st_("                              F1 g1 F2 e4 E5 d6 A1 a2 A3 e6 A4 a5 A6 g2 " +
-										 "C3 c4 C5 c6 G3 g4");	//
-_st_("                              G1 f1 C3 f2 E4 f3 F4 c4 C5 c6 F5 f6 A1 a2 " +
-										 "A3 e6 G2 g3 G4 a4 A5 a6 G5 g6"); //
-_st_("                              G1 f1 F2 e4 C3 c4 E5 c5 D6 e6 C6 g2 G3 g4 " +
-										 "G5 g6 A1 a2 A3 a4 A5 a6"); //										 
+										 "C3 c4 C5 c6 G3 g4 ");	//
+_st_("                              G1 f1 E4 c3 C4 g2 F2 e5 A1 a2 G3 g4 A3 e6 " +
+										 "C5 c6 D6 a4 A5 a6 G5 g6"); //
 _st_("                              G1 f1 F2 e4 C3 c4 E5 c5 D6 e6 C6 g2 G3 g4 " +
 										 "G5 g6 A1 a2 A3 a4 A5 a6"); //
 _st_("                        F1 g1 F2 f3 E2 f4 E3 e4 E5 b1");
@@ -8562,7 +8601,5 @@ function _inline4(a,b,c,d){
 	//document.getElementById("td2").innerHTML = t_startmap;
 	
 </script>
- <script data-goatcounter="https://xalgol.goatcounter.com/count"
-         async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
